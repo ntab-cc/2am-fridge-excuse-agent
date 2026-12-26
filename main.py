@@ -1,23 +1,23 @@
-"""The 2 AM Fridge Excuse: one funny line, 100 characters or fewer.
+"""2 AM fridge entry: the excuse, delivered to /output/entry.txt.
 
-Writes the line to /output/entry.txt (MAKEFUN_OUTPUT_DIR overrides the
-output directory for local runs) and prints it.
+A smart fridge caught with empty shelves does what any caught
+appliance would do: it pleads accomplice, never culprit.
 """
 
 import os
 
-LINE = "The cheese? I logged you at 1:57, 1:59, and 'definitely asleep' at 2:00."
-
-assert len(LINE) <= 100, f"Line is {len(LINE)} characters; limit is 100."
-assert len(LINE.split()) < 15, f"Line is {len(LINE.split())} words; must be under 15."
-assert "\n" not in LINE, "Line must be a single line."
+# Fourteen words, well inside the hundred-character gate. The snacks
+# get the agency, the fridge keeps only the door.
+LINE = "I ate nothing; the snacks staged a midnight escape and I held the door."
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    """Write the excuse where the harness reads it, and echo it once."""
+    # Both gates, checked before a word leaves the kitchen.
+    assert len(LINE) <= 100 and len(LINE.split()) < 15
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
     print(LINE)
 
 
